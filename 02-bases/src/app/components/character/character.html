@@ -1,0 +1,16 @@
+<h1>Dragonball page</h1>
+<h3>Insertar: {{nombre()}}</h3>
+<input 
+    type="text" 
+    [value]="nombre()" 
+    (change)="replicarNombre($event.target.value)" 
+    (input)="replicarNombre($event.target.value)"
+>
+<h3>{{poder()}}</h3>
+<input 
+    type="text" 
+    [value]="poder()" 
+    (change) ="replicarPoder(+$event.target.value)" 
+    (input)="replicarPoder(+$event.target.value)"
+>
+<button (click)="insertarPersonaje()" >Insertar</button>

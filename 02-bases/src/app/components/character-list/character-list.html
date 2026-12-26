@@ -1,0 +1,15 @@
+<section>
+    <h3>{{listado()}}</h3>
+    <ul>
+        @for(personaje of personajes(); track personaje.id; let idx=$index){
+            @if(personaje.poder>500){
+                <li 
+                [class.text-danger]="personaje.poder>=9000" 
+                [class.text-primary]="personaje.poder<9000"
+            ><span>{{idx+1}} - {{personaje.nombre}} - </span>
+            <strong>{{personaje.poder}}</strong>
+            </li>
+            }
+        }
+    </ul>
+</section>

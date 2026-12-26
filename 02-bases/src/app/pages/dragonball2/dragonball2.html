@@ -1,0 +1,11 @@
+<app-character
+    (newCharacter)="dragonballService.addCharacter($event)"
+></app-character>
+
+
+<app-character-list 
+    listado="Listado de personajes" 
+    [personajes]="dragonballService.personajes()"     
+></app-character-list>
+
+
