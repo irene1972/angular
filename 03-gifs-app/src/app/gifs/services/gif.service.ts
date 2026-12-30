@@ -28,8 +28,19 @@ const loadFromLocalStorage=()=>{
 export class GifService {
     private http=inject(HttpClient);
 
-    trendingGifs=signal<Gif[]>([]);
-    trendingGifsLoading=signal(true);
+    trendingGifs=signal<Gif[]>([]);//[gif,gif,gif,gif,gif,...]
+    trendingGifsLoading=signal(false);
+    private trendingPage=signal(0);
+
+    //[gif,gif,gif],[gif,gif,gif],...
+    trendingGifGroup=computed<Gif[][]>(()=>{
+        const groups=[];
+        for(let i=0; i < this.trendingGifs().length; i += 3){
+            groups.push(this.trendingGifs().slice(i,i+3));
+        }
+        console.log(groups);
+        return groups;
+    });
 
     searchHistory=signal<Record<string,Gif[]>>(loadFromLocalStorage()); //---> este lo tenemos que guardar en el local storage
     searchHistoryKeys=computed(()=>Object.keys(this.searchHistory()));
@@ -46,10 +57,16 @@ export class GifService {
     });
 
     loadTrendingGifs(){
+
+        if(this.trendingGifsLoading()) return;
+
+        this.trendingGifsLoading.set(true);
+
         this.http.get<GiphyResponse>(`${environment.giphyUrl}/gifs/trending`,{
             params:{
-                api_key:environment.giphyApiKey, 
-                limit:20
+                api_key:environment.giphyApikey, 
+                limit:20,
+                offset:this.trendingPage()*20
             }
         }).subscribe((resp)=>{
             //console.log({resp});
@@ -58,7 +75,11 @@ export class GifService {
             //resp.data[0].images.original.url;
             
             const gifs=GifMapper.mapGiphyItemsToGifArray(resp.data);
-            this.trendingGifs.set(gifs);
+            this.trendingGifs.update(currentGifs=>[
+                ...gifs,
+                ...currentGifs
+            ]);
+            this.trendingPage.update((page)=>page+1);
             this.trendingGifsLoading.set(false);
             console.log({gifs});
             
@@ -68,7 +89,7 @@ export class GifService {
     searchGifs(query:string):Observable<Gif[]>{
         return this.http.get<GiphyResponse>(`${environment.giphyUrl}/gifs/search`,{
             params:{
-                api_key:environment.giphyApiKey, 
+                api_key:environment.giphyApikey, 
                 limit:20,
                 q:query
             }
