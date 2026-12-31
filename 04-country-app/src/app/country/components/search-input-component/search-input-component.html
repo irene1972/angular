@@ -1,0 +1,18 @@
+<section class="flex flex-row gap-2 mt-2">
+    <input 
+        [type]="inputSearch().type" //text
+        [class]="inputSearch().class" //input input-bordered mr-2 w-56 
+        [placeholder]="inputSearch().placeholder ?? 'Buscar' " //Buscar por capital 
+        autofocus 
+        #txtSearch 
+        (keyup.enter)="onSearch(txtSearch.value)" 
+        //(keyup.enter)="eventoBoton.emit(txtSearch.value)"
+    >
+
+    <button 
+        (click)="onSearch(txtSearch.value)" 
+        //(click)="eventoBoton.emit(txtSearch.value)" 
+        class="btn btn-primary"
+    >Buscar</button>
+
+</section>
