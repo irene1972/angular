@@ -1,4 +1,4 @@
-import { CountyPageComponent } from './pages/county-page-component/county-page-component';
+import { CountryPageComponent } from './pages/country-page-component/country-page-component';
 import { Routes } from '@angular/router';
 import { CountryLayoutComponent } from './layouts/country-layout-component/country-layout-component';
 import { ByCapitalPageComponent } from './pages/by-capital-page-component/by-capital-page-component';
@@ -24,7 +24,7 @@ export const countryRoutes: Routes = [
             },
             {
                 path: 'by/:code',
-                component: CountyPageComponent
+                component: CountryPageComponent
             },
             
             {

@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { FooterComponent } from './country/shared/components/footer-component/footer-component';
+import { FooterComponent } from './shared/components/footer-component/footer-component';
 
 @Component({
   imports: [RouterOutlet, FooterComponent],

@@ -9,7 +9,7 @@ import { ListComponent } from '../../components/list-component/list-component';
   templateUrl: './by-region-page.html',
 })
 export class ByRegionPageComponent {
-
+/*
     infoTable:InfoTable={
         id:1,
         icono:'a',
@@ -18,5 +18,6 @@ export class ByRegionPageComponent {
         capital:'d',
         poblacion:'e'
     }
+        */
   
 }

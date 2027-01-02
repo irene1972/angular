@@ -13,16 +13,50 @@
             </tr>
         </thead>
         <tbody>
+
+            @if (isLoading()) {
             <tr>
-                <td>{{infoTable()?.id}}</td>
-                <td>{{infoTable()?.icono}}</td>
-                <td>{{infoTable()?.bandera}}</td>
-                <td>{{infoTable()?.nombre}}</td>
-                <td>{{infoTable()?.capital}}</td>
-                <td>{{infoTable()?.poblacion}}</td>
-                <td></td>
+                <td colspan="7" class="text-center">
+                    Buscando países...
+                </td>
             </tr>
+            }
+            @else if (errorMessage()) {
+            <tr>
+                <td colspan="7" class="text-center text-danger">
+                    {{ errorMessage() }}
+                </td>
+            </tr>
+            }
+            @else if (countries()) {
+            <tr>
+                <td>1</td>
+                <td>{{ countries()?.emoji }}</td>
+                <td>
+                    <img [src]="countries()?.flagSvg" [alt]="countries()?.name" class="w-10">
+                </td>
+                <td>{{ countries()?.name }}</td>
+                <td>{{ countries()?.capital }}</td>
+                <td>
+                    <span class="badge badge-secondary">
+                        {{ countries()?.population | number }}
+                    </span>
+                </td>
+                <td>
+                    <a [routerLink]="['/country/by', countries()?.alpha_3]" class="link-primary cursor-pointer">
+                        Más información
+                    </a>
+                </td>
+            </tr>
+            }
+            @else {
+            <tr>
+                <td colspan="7" class="text-center">
+                    No se encontraron resultados
+                </td>
+            </tr>
+            }
+
         </tbody>
     </table>
-
 </section>

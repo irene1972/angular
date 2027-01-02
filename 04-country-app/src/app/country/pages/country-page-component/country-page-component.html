@@ -1,0 +1,16 @@
+@if(isLoading()){
+<h1>Buscando datos...</h1>
+}
+@else if(isError()){
+<app-not-found-component mensaje="No se encontró el país"></app-not-found-component>
+
+}
+
+@else if(countries()){
+<!--<h3>Nombre: {{countries()?.name}}</h3>-->
+<app-country-information-page [country]="countries()!"></app-country-information-page>
+}@else{
+<app-not-found-component mensaje="No hay datos para este código"></app-not-found-component>
+
+
+}

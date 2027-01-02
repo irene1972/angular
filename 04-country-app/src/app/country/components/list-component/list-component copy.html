@@ -1,0 +1,79 @@
+<section class="mt-5">
+
+    <table class="table table-md mt-2 w-full">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Icono</th>
+                <th>Bandera</th>
+                <th>Nombre</th>
+                <th>Capital</th>
+                <th>Población</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <!--
+            <tr>
+                <td>{{infoTable()?.id}}</td>
+                <td>{{infoTable()?.icono}}</td>
+                <td>{{infoTable()?.bandera}}</td>
+                <td>{{infoTable()?.nombre}}</td>
+                <td>{{infoTable()?.capital}}</td>
+                <td>{{infoTable()?.poblacion}}</td>
+                <td></td>
+            </tr>
+            -->
+            
+           @if(countries()){
+            <tr>
+                <td>1</td>
+                <td>{{countries()?.emoji}}</td>
+                <td>
+                    <img [src]="countries()?.flagSvg" [alt]="countries()?.name" class="w-10">
+                </td>
+                <td>{{countries()?.name}}</td>
+                <td>{{countries()?.capital}}</td>
+                <td>
+                    <span class="badge badge-secondary">
+                        {{countries()?.population | number}}
+                    </span>
+                </td>
+                <td>
+                    <a 
+                        [routerLink]="['/country/by',countries()?.cioc]"
+                        class="link-primary cursor-pointer">Más información</a>
+                </td>
+            </tr>
+            }@else{
+                <p>Pendiente de que escriba un país existente</p>
+            }
+
+            @if(errorMessage()){
+                <tr>
+                    <td colspan="8" class="text-center">
+                        {{errorMessage()}}
+                    </td>
+                </tr>
+            }
+
+            @if(!countries()){
+                <tr>
+                    <td colspan="8" class="text-center">
+                        No se encontraron resultados
+                    </td>
+                </tr>
+            }
+
+            @if(isLoading()){
+                <tr>
+                    <td colspan="8" class="text-center">
+                        Buscando paises
+                    </td>
+                </tr>
+            }
+            
+        </tbody>
+    </table>
+
+</section>

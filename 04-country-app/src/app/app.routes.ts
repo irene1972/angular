@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { HomePageComponent } from './country/shared/pages/home-page-component/home-page-component';
+import { HomePageComponent } from './shared/pages/home-page-component/home-page-component';
 
 export const routes: Routes = [
     {
